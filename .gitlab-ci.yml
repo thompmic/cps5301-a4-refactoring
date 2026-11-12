@@ -1,0 +1,13 @@
+# Two checks run on every push. A merge request can be merged only when both pass.
+image: python:3.12
+
+before_script:
+  - pip install --quiet ruff==0.17.3 pytest==9.2.0
+
+format:
+  script:
+    - ruff format --check .
+
+test:
+  script:
+    - pytest

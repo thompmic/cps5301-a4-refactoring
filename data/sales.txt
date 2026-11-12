@@ -1,0 +1,6 @@
+CHOC=3 GUM=4 member
+LOLLY=10
+FUDGE=2 TAFFY=3 member
+CHOC=1
+GUM=6 LOLLY=2 member
+TAFFY=1 FUDGE=1

@@ -1,0 +1,27 @@
+"""The end-of-day sales report."""
+
+from candy.pricing import order_total
+from candy.receipt import name_of
+
+
+def daily_report(sales, path):
+    """Write the day's report to path and return its text.
+
+    sales: list of (order, member) pairs, one per receipt of the day.
+    """
+    total = 0
+    for order, member in sales:
+        total = total + order_total(order, member)
+    counts = {}
+    for order, member in sales:
+        for code, qty in order:
+            counts[code] = counts.get(code, 0) + qty
+    best = max(counts, key=counts.get)
+    lines = ["Daily report"]
+    lines.append("Receipts: " + str(len(sales)))
+    lines.append("Sales: $" + format(total, ".2f"))
+    lines.append("Best seller: " + name_of(best) + " (" + str(counts[best]) + " sold)")
+    text = "\n".join(lines)
+    with open(path, "w") as f:
+        f.write(text + "\n")
+    return text
