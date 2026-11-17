@@ -17,12 +17,13 @@ def parse_order(words):
     order = []
     member = False
     for word in words:
-        if word == 'member':
+        if word == "member":
             member = True
         else:
             code, qty = word.split("=")
-            order.append( (code, int(qty)) )
+            order.append((code, int(qty)))
     return order, member
+
 
 def read_sales(path):
     """One order per line of the file, in the same words as the command line."""
@@ -40,10 +41,10 @@ def main(args=None):
     if not args:
         print(USAGE)
         return
-    if args[0]=="receipt":
+    if args[0] == "receipt":
         order, member = parse_order(args[1:])
         print(receipt_text(order, member))
-    elif args[0]=="report":
+    elif args[0] == "report":
         print(daily_report(read_sales(args[1]), args[2]))
     else:
         print(USAGE)
