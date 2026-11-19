@@ -6,9 +6,9 @@ from candy.catalog import CATALOG
 def order_total(order, member):
     """Total in dollars for an order, a list of (code, quantity) pairs."""
     total = 0
-    for l in order:
-        price = CATALOG[l[0]][1]
-        q = l[1]
+    for code, quantity in order:
+        price = CATALOG[code][1]
+        q = quantity
         q = q - q // 3
         line_total = price * q
         if member:
