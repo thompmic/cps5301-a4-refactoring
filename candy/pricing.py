@@ -5,7 +5,7 @@ from candy.catalog import CATALOG
 
 def order_total(order, member):
     """Total in dollars for an order, a list of (code, quantity) pairs."""
-    t = 0
+    total = 0
     for l in order:
         p = CATALOG[l[0]][1]
         q = l[1]
@@ -13,6 +13,6 @@ def order_total(order, member):
         s = p * q
         if member:
             s = s * 0.9
-        t = t + s
-    t = t + t * 0.06625
-    return round(t, 2)
+        total = total + s
+    total = total + total * 0.06625
+    return round(total, 2)
