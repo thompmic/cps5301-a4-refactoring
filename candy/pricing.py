@@ -8,9 +8,8 @@ def order_total(order, member):
     total = 0
     for code, quantity in order:
         price = CATALOG[code][1]
-        q = quantity
-        q = q - q // 3
-        line_total = price * q
+        paid_quantity = quantity - quantity // 3
+        line_total = price * paid_quantity
         if member:
             line_total = line_total * 0.9
         total = total + line_total
