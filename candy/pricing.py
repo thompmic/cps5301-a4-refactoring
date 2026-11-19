@@ -10,9 +10,9 @@ def order_total(order, member):
         p = CATALOG[l[0]][1]
         q = l[1]
         q = q - q // 3
-        s = p * q
+        line_total = p * q
         if member:
-            s = s * 0.9
-        total = total + s
+            line_total = line_total * 0.9
+        total = total + line_total
     total = total + total * 0.06625
     return round(total, 2)
