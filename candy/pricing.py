@@ -5,14 +5,13 @@ from candy.catalog import CATALOG
 
 def order_total(order, member):
     """Total in dollars for an order, a list of (code, quantity) pairs."""
-    t = 0
-    for l in order:
-        p = CATALOG[l[0]][1]
-        q = l[1]
-        q = q - q // 3
-        s = p * q
+    total = 0
+    for code, quantity in order:
+        unit_price = CATALOG[code][1]
+        paid_quantity = quantity - quantity // 3
+        line_total = unit_price * paid_quantity
         if member:
-            s = s * 0.9
-        t = t + s
-    t = t + t * 0.06625
-    return round(t, 2)
+            line_total = line_total * 0.9
+        total = total + line_total
+    total = total + total * 0.06625
+    return round(total, 2)
