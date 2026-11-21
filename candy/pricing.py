@@ -7,9 +7,9 @@ def order_total(order, member):
     """Total in dollars for an order, a list of (code, quantity) pairs."""
     total = 0
     for code, quantity in order:
-        price = CATALOG[code][1]
+        unit_price = CATALOG[code][1]
         paid_quantity = quantity - quantity // 3
-        line_total = price * paid_quantity
+        line_total = unit_price * paid_quantity
         if member:
             line_total = line_total * 0.9
         total = total + line_total
