@@ -2,13 +2,15 @@
 
 from candy.catalog import CATALOG
 
+BUNDLE_SIZE = 3
+
 
 def order_total(order, member):
     """Total in dollars for an order, a list of (code, quantity) pairs."""
     total = 0
     for code, quantity in order:
         unit_price = CATALOG[code][1]
-        paid_quantity = quantity - quantity // 3
+        paid_quantity = quantity - quantity // BUNDLE_SIZE
         line_total = unit_price * paid_quantity
         if member:
             line_total = line_total * 0.9
