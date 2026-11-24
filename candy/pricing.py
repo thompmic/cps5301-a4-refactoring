@@ -4,6 +4,7 @@ from candy.catalog import CATALOG
 
 BUNDLE_SIZE = 3
 MEMBER_PRICE_MULTIPLIER = 0.9
+SALES_TAX_RATE = 0.06625
 
 
 def order_total(order, member):
@@ -16,5 +17,5 @@ def order_total(order, member):
         if member:
             line_total = line_total * MEMBER_PRICE_MULTIPLIER
         total = total + line_total
-    total = total + total * 0.06625
+    total = total + total * SALES_TAX_RATE
     return round(total, 2)
