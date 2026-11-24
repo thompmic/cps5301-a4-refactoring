@@ -3,6 +3,7 @@
 from candy.catalog import CATALOG
 
 BUNDLE_SIZE = 3
+MEMBER_PRICE_MULTIPLIER = 0.9
 
 
 def order_total(order, member):
@@ -13,7 +14,7 @@ def order_total(order, member):
         paid_quantity = quantity - quantity // BUNDLE_SIZE
         line_total = unit_price * paid_quantity
         if member:
-            line_total = line_total * 0.9
+            line_total = line_total * MEMBER_PRICE_MULTIPLIER
         total = total + line_total
     total = total + total * 0.06625
     return round(total, 2)
