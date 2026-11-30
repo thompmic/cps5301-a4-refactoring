@@ -2,6 +2,7 @@
 
 from candy.catalog import CATALOG
 from candy.pricing import order_total
+from candy.catalog import CATALOG, name_of
 
 WIDTH = 34
 
