@@ -18,6 +18,11 @@ def item_line(code, qty):
     )
 
 
+def money_row(label, amount):
+    text = format(amount, ".2f")
+    return label + " " * (WIDTH - len(label) - len(text)) + text
+
+
 def receipt_text(order, member):
     """The receipt for an order as one string, one row per line."""
     lines = []
@@ -30,11 +35,7 @@ def receipt_text(order, member):
         subtotal = subtotal + CATALOG[code][1] * qty
         bundle = bundle + CATALOG[code][1] * (qty // 3)
     lines.append("-" * WIDTH)
-    lines.append(
-        "Subtotal"
-        + " " * (WIDTH - len("Subtotal") - len(format(subtotal, ".2f")))
-        + format(subtotal, ".2f")
-    )
+    lines.append(money_row("Subtotal", subtotal))
     if bundle:
         lines.append(
             "Bundle deal"
