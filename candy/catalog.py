@@ -8,3 +8,8 @@ CATALOG = {
     "FUDGE": ("Fudge square", 4.25),
     "TAFFY": ("Taffy bag", 2.00),
 }
+
+
+def name_of(code):
+    """Display name of an item code."""
+    return CATALOG[code][0]

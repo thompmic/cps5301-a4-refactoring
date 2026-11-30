@@ -1,7 +1,7 @@
 """The end-of-day sales report."""
 
 from candy.pricing import order_total
-from candy.receipt import name_of
+from candy.catalog import name_of
 
 
 def daily_report(sales, path):
