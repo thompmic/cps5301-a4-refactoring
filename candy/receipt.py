@@ -5,6 +5,11 @@ from candy.pricing import order_total
 
 WIDTH = 34
 
+def name_of(code):
+    """Display name of an item code."""
+    return CATALOG[code][0]
+
+
 def item_line(code, qty):
     """One receipt row for an item: name, quantity, unit price, line amount."""
     price = CATALOG[code][1]
