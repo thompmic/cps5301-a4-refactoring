@@ -37,29 +37,13 @@ def receipt_text(order, member):
     lines.append("-" * WIDTH)
     lines.append(money_row("Subtotal", subtotal))
     if bundle:
-        lines.append(
-            "Bundle deal"
-            + " " * (WIDTH - len("Bundle deal") - len(format(-bundle, ".2f")))
-            + format(-bundle, ".2f")
-        )
+        lines.append(money_row("Bundle deal", -bundle))
     discount = 0
     if member:
         discount = (subtotal - bundle) * 0.1
-        lines.append(
-            "Member discount"
-            + " " * (WIDTH - len("Member discount") - len(format(-discount, ".2f")))
-            + format(-discount, ".2f")
-        )
+        lines.append(money_row("Member discount", -discount))
     tax = (subtotal - bundle - discount) * 0.06625
-    lines.append(
-        "Tax"
-        + " " * (WIDTH - len("Tax") - len(format(tax, ".2f")))
-        + format(tax, ".2f")
-    )
+    lines.append(money_row("Tax", tax))
     total = order_total(order, member)
-    lines.append(
-        "Total"
-        + " " * (WIDTH - len("Total") - len(format(total, ".2f")))
-        + format(total, ".2f")
-    )
+    lines.append(money_row("Total", total))
     return "\n".join(lines)
