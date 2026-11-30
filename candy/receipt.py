@@ -5,6 +5,7 @@ from candy.pricing import order_total
 
 WIDTH = 34
 
+
 def name_of(code):
     """Display name of an item code."""
     return CATALOG[code][0]

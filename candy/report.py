@@ -3,6 +3,7 @@
 from candy.pricing import order_total
 from candy.catalog import name_of
 
+
 def daily_report(sales, path):
     """Write the day's report to path and return its text.
 
