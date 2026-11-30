@@ -1,6 +1,5 @@
 """Pins the display names returned for catalog item codes."""
 
-from candy.receipt import name_of
 from candy.catalog import name_of
 
 
