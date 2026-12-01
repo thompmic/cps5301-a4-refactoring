@@ -31,6 +31,12 @@ def report_text(receipts, total, counts):
     return "\n".join(lines)
 
 
+def write_report(path, text):
+    """Save the report text to path, ending with a newline."""
+    with open(path, "w") as f:
+        f.write(text + "\n")
+
+
 def daily_report(sales, path):
     """Write the day's report to path and return its text.
 
@@ -39,6 +45,5 @@ def daily_report(sales, path):
     total = sales_total(sales)
     counts = units_sold(sales)
     text = report_text(len(sales), total, counts)
-    with open(path, "w") as f:
-        f.write(text + "\n")
+    write_report(path, text)
     return text
