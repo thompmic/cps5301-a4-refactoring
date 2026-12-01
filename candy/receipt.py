@@ -18,6 +18,11 @@ def item_line(code, qty):
     )
 
 
+def money_row(label, amount):
+    text = format(amount, ".2f")
+    return label + " " * (WIDTH - len(label) - len(text)) + text
+
+
 def receipt_text(order, member):
     """The receipt for an order as one string, one row per line."""
     lines = []
@@ -30,35 +35,15 @@ def receipt_text(order, member):
         subtotal = subtotal + CATALOG[code][1] * qty
         bundle = bundle + CATALOG[code][1] * (qty // 3)
     lines.append("-" * WIDTH)
-    lines.append(
-        "Subtotal"
-        + " " * (WIDTH - len("Subtotal") - len(format(subtotal, ".2f")))
-        + format(subtotal, ".2f")
-    )
+    lines.append(money_row("Subtotal", subtotal))
     if bundle:
-        lines.append(
-            "Bundle deal"
-            + " " * (WIDTH - len("Bundle deal") - len(format(-bundle, ".2f")))
-            + format(-bundle, ".2f")
-        )
+        lines.append(money_row("Bundle deal", -bundle))
     discount = 0
     if member:
         discount = (subtotal - bundle) * 0.1
-        lines.append(
-            "Member discount"
-            + " " * (WIDTH - len("Member discount") - len(format(-discount, ".2f")))
-            + format(-discount, ".2f")
-        )
+        lines.append(money_row("Member discount", -discount))
     tax = (subtotal - bundle - discount) * 0.06625
-    lines.append(
-        "Tax"
-        + " " * (WIDTH - len("Tax") - len(format(tax, ".2f")))
-        + format(tax, ".2f")
-    )
+    lines.append(money_row("Tax", tax))
     total = order_total(order, member)
-    lines.append(
-        "Total"
-        + " " * (WIDTH - len("Total") - len(format(total, ".2f")))
-        + format(total, ".2f")
-    )
+    lines.append(money_row("Total", total))
     return "\n".join(lines)
