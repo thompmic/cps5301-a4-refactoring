@@ -21,6 +21,16 @@ def units_sold(sales):
     return counts
 
 
+def report_text(receipts, total, counts):
+    """Lay out the report: receipt count, sales total and the best seller."""
+    best = max(counts, key=counts.get)
+    lines = ["Daily report"]
+    lines.append("Receipts: " + str(receipts))
+    lines.append("Sales: $" + format(total, ".2f"))
+    lines.append("Best seller: " + name_of(best) + " (" + str(counts[best]) + " sold)")
+    return "\n".join(lines)
+
+
 def daily_report(sales, path):
     """Write the day's report to path and return its text.
 
@@ -28,12 +38,7 @@ def daily_report(sales, path):
     """
     total = sales_total(sales)
     counts = units_sold(sales)
-    best = max(counts, key=counts.get)
-    lines = ["Daily report"]
-    lines.append("Receipts: " + str(len(sales)))
-    lines.append("Sales: $" + format(total, ".2f"))
-    lines.append("Best seller: " + name_of(best) + " (" + str(counts[best]) + " sold)")
-    text = "\n".join(lines)
+    text = report_text(len(sales), total, counts)
     with open(path, "w") as f:
         f.write(text + "\n")
     return text
