@@ -12,16 +12,22 @@ def sales_total(sales):
     return total
 
 
+def units_sold(sales):
+    """Units sold of each item code over the day, as {code: units}."""
+    counts = {}
+    for order, member in sales:
+        for code, qty in order:
+            counts[code] = counts.get(code, 0) + qty
+    return counts
+
+
 def daily_report(sales, path):
     """Write the day's report to path and return its text.
 
     sales: list of (order, member) pairs, one per receipt of the day.
     """
     total = sales_total(sales)
-    counts = {}
-    for order, member in sales:
-        for code, qty in order:
-            counts[code] = counts.get(code, 0) + qty
+    counts = units_sold(sales)
     best = max(counts, key=counts.get)
     lines = ["Daily report"]
     lines.append("Receipts: " + str(len(sales)))
