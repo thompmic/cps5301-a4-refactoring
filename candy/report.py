@@ -4,14 +4,20 @@ from candy.pricing import order_total
 from candy.catalog import name_of
 
 
+def sales_total(sales):
+    """The day's takings: the sum of every receipt's total."""
+    total = 0
+    for order, member in sales:
+        total = total + order_total(order, member)
+    return total
+
+
 def daily_report(sales, path):
     """Write the day's report to path and return its text.
 
     sales: list of (order, member) pairs, one per receipt of the day.
     """
-    total = 0
-    for order, member in sales:
-        total = total + order_total(order, member)
+    total = sales_total(sales)
     counts = {}
     for order, member in sales:
         for code, qty in order:
