@@ -1,4 +1,58 @@
-# Keanu's Candy counter program
+# CPS-5301 Assignment 4: Refactoring as a team
+
+Kean University, CPS-5301 Advanced Software Engineering, Fall 2026.
+
+## What this assignment was
+
+A team of five refactored the Keanu's Candy counter program: **we changed the
+structure of the code without changing what it does.** The program worked, but
+it had common code smells: one-letter variable names, unexplained numbers, a
+block of code copied five times, a function in the wrong module, and a function
+that did four jobs at once. Each smell was a GitLab issue (#2 to #7).
+
+## Why it was done this way
+
+- **Tests first, so we couldn't change behavior by accident.** Before touching
+  a function, we pinned its current output in a test. After every small step
+  we ran `pytest`, and if a test failed, we undid the step and made a smaller
+  one.
+- **One refactoring step per commit**, so each change is easy to review and
+  easy to undo.
+- **A CI pipeline on every push** runs `ruff format --check .` and `pytest`.
+  A merge request could only merge with a green pipeline, a teammate's
+  approval and every review thread resolved.
+- **Planning the order of the tickets** (issue #1) was part of the
+  assignment. `main` started with a failing pipeline, and two tickets changed
+  the same function, so the wrong order would have caused failures and merge
+  conflicts.
+
+## My part
+
+- Proposed the team plan: the ticket order, the owners, and one reason per
+  position.
+- **#2 Format the code base:** one commit that runs `ruff format .`, which
+  made the pipeline pass so everyone else's branches could pass too.
+- **#3 Rename the variables in `order_total`:** turned names like `t`, `s`,
+  `p` and `q` into `total`, `line_total`, `price` and `paid_quantity`, one
+  rename per commit, with `pytest` passing after each. A reviewer suggested
+  renaming `price` to `unit_price`, which I added as a follow-up commit.
+- **Reviewed two teammates' merge requests** with line comments: the magic
+  numbers ticket (#4) and the move of `name_of` to `catalog` (#6). On #6 I
+  requested changes until a duplicate function and duplicate imports were
+  removed.
+
+## Result
+
+All seven issues closed, every merge request merged, both pipeline jobs green
+on `main`, and the receipts and sales report print exactly what they printed
+before. The receipt totals stayed at $10.32 and $6.13 the whole way through.
+
+The issues, merge requests and reviews lived on the course's GitLab. This repo
+is a copy of the final `main`.
+
+---
+
+## Original course README
 
 Prints a receipt for one order and writes the end-of-day sales report.
 
